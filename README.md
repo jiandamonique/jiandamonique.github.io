@@ -18,7 +18,7 @@ Welcome to the repository for my personal portfolio. This site serves as a digit
 
 This portfolio is built with core HTML/CSS/JS, featuring a custom Ghibli-inspired design token system, ambient watercolor gradients, and responsive CSS grid layouts. The content flows through the following sections:
 
-### 1. About // Metaphysical, Multimedia, Data-Diver
+### 1. About // Metaphysical, Multimedia, Data-Worker
 A look into my journey as a Full Stack Developer in training, transformative coder, holistic coach, writer, and musician. 
 * **Background:** Experience spanning MP3.com, Amazon, and the UCSF Epidemiology Team.
 * **Fellowship:** Details my time as a 2021 Kaggle/Google BIPOC Data Fellow under mentors Prasun Kumar Mishra and Julia Elliott.
