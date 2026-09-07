@@ -30,7 +30,10 @@ Highlights my cyberpunk sci-fi novel published on March 4, 2026 (*March Forth*).
 * *Themes:* Mutual Aid, LGBTQia+, BIPOC Analog Wellness, Love for computing, robots, and resilience.
 
 ### 3. Projects & Code // What I'm Building
+Please refer to my [GitHub repos](https://github.com/jiandamonique) and [portfolio page](https://jiandamonique.github.io) for all current projects and chronology.
+
 An open-source, build-in-public roadmap of my active and archived work:
+* **Boost Board:** A volunteer-moderated tool that gives visibility to fundraising campaigns that haven't gotten much traction yet.
 * **Artist Mutual Aid Directory (2026 Revival):** A curated resource directory for BIPOC & LGBTQ+a+ artists built with foundational HTML/CSS/JS.
 * **2021 Kaggle BIPOC Fellowship Archive:** Data pipeline architecture and project showcase which is being iterated 
 * **Open Source: Projects Planning and WIP:** Exploring and planning future open-source contributions, currently starting with QA feedback and issue logging for projects like freeCodeCamp's LearnToCodeRPG.
@@ -61,7 +64,6 @@ The mutual aid project and my other initiatives are unfunded and independent. If
 * [Venmo](https://venmo.com/jayevajohnson)
 * [PayPal](https://www.paypal.com/paypalme/jmcommunity)
 * [GoFundMe](http://www.gofundme.com/f/help-me-develop-artist-mutual-aid-site)
-* [GitHub Sponsors](https://github.com/sponsors)
 
 ---
 *"Art heals. Code connects. Each one, reach one."*
