@@ -126,7 +126,10 @@ nav.mainnav a:hover{background:var(--tint);color:var(--ink)}
 .contact-box textarea{width:100%;min-height:145px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg);color:var(--ink);font:inherit;margin:14px 0}
 .status{font-size:13px;min-height:20px;color:var(--muted)}
 
-footer{padding:32px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;color:var(--muted)}
+footer{padding:32px 0;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)}
+footer .footer-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .footer-credentials{font-size:12px}
+footer .footer-quote{font-size:12px;font-style:italic;opacity:.8}
 
 @media(max-width:900px){
   .wrap{padding:0 22px}
@@ -256,7 +259,7 @@ footer{padding:32px 0;display:flex;justify-content:space-between;align-items:cen
     </div>
 
     <div class="tabbar" role="tablist" aria-label="Selected work categories">
-      <button role="tab" id="tab-web" aria-selected="true" aria-controls="panel-web">Web projects</button>
+      <button role="tab" id="tab-web" aria-selected="true" aria-controls="panel-web">Web and Tech</button>
       <button role="tab" id="tab-art" aria-selected="false" aria-controls="panel-art" tabindex="-1">Art &amp; illustration</button>
       <button role="tab" id="tab-books" aria-selected="false" aria-controls="panel-books" tabindex="-1">Published books</button>
       <button role="tab" id="tab-research" aria-selected="false" aria-controls="panel-research" tabindex="-1">Research</button>
@@ -276,6 +279,10 @@ footer{padding:32px 0;display:flex;justify-content:space-between;align-items:cen
           <div class="work-thumb" style="background:var(--orange)">Spotify Exporter</div>
           <div class="body"><h3>Spotify Discography Exporter</h3><p>A free, MIT-licensed tool for independent artists — pulls a full Spotify catalog into one spreadsheet via Spotify's own Developer API. In production here: <a href="https://curateindie.com/spotify-exporter.html" target="_blank" rel="noopener" style="color:var(--cta);text-decoration:underline">curateindie.com/spotify-exporter.html</a></p></div>
         </div>
+        <a class="work-card" href="https://github.com/jiandamonique" target="_blank" rel="noopener">
+          <div class="work-thumb" style="background:var(--blue)">GitHub</div>
+          <div class="body"><h3>GitHub</h3><p>The full code — every project above, and more, lives here.</p></div>
+        </a>
       </div>
     </div>
 
@@ -322,7 +329,7 @@ footer{padding:32px 0;display:flex;justify-content:space-between;align-items:cen
           </div>
         </div>
       </div>
-      <p class="muted" style="margin-top:16px;font-size:13px">Also available as a preprint via <a href="https://hal.science/hal-03452133" target="_blank" rel="noopener" style="color:var(--cta);text-decoration:underline">HAL Open Science</a>. COVID-19 Data Hero Award nominee.</p>
+      <p class="muted" style="margin-top:16px;font-size:13px">Also available as a preprint via <a href="https://hal.science/hal-03452133" target="_blank" rel="noopener" style="color:var(--cta);text-decoration:underline">HAL Open Science</a>. <a href="https://dataheroawards.org/tag/the-press/" target="_blank" rel="noopener" style="color:var(--cta);text-decoration:underline">COVID-19 Data Hero Award nominee</a>.</p>
     </div>
   </section>
 
@@ -422,8 +429,12 @@ footer{padding:32px 0;display:flex;justify-content:space-between;align-items:cen
 </main>
 
 <footer class="wrap">
-  <a href="#top" class="wordmark" style="font-size:17px">Jianda Monique.</a>
-  <span>Creative work. Practical support.</span>
+  <div class="footer-top">
+    <a href="#top" class="wordmark" style="font-size:17px">Jianda Monique.</a>
+    <span>Creative work. Practical support.</span>
+  </div>
+  <div class="footer-credentials">2021 Kaggle/Google BIPOC Data Fellow · UCSF Epidemiology Contributor · Open Source</div>
+  <div class="footer-quote">Art heals. Code connects. Each one, reach one.</div>
 </footer>
 
 <script>
