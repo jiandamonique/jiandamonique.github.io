@@ -63,7 +63,7 @@ The mutual aid project and my other initiatives are unfunded and independent. If
 
 * [Venmo](https://venmo.com/jayevajohnson)
 * [PayPal](https://www.paypal.com/paypalme/jmcommunity)
-* [GoFundMe](http://www.gofundme.com/f/help-me-develop-artist-mutual-aid-site)
+* [GoFundMe](https://www.gofundme.com/f/amplify-campaigns-waiting-for-a-first-yes)
 
 ---
 *"Art heals. Code connects. Each one, reach one."*
