@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,6 +13,7 @@
 :root{
   --bg:#ffffff; --tint:#faf9fc; --ink:#221F26; --muted:#6b6275; --line:#ece9ef;
   --red:#D8433E; --orange:#E8A33D; --yellow:#D9C441; --green:#5FA35A; --blue:#3E86C4;
+  --orchid:#A24E9E;
   --cta:#6B3FA0; --cta-hover:#552F82;
 }
 *{box-sizing:border-box}
@@ -25,6 +27,9 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
 a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--cta);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:top .15s ease}
+.skip-link:focus{top:12px}
 
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .topbar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
@@ -87,6 +92,7 @@ nav.mainnav a:hover{background:var(--tint);color:var(--ink)}
 .panel[hidden]{display:none}
 .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .work-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;background:var(--bg)}
+.work-card:hover{border-color:var(--cta)}
 .work-thumb{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:15px;color:#fff}
 .work-card .body{padding:16px 18px 20px}
 .work-card h3{font-size:17px;margin-bottom:6px}
@@ -155,6 +161,8 @@ footer .footer-quote{font-size:12px;font-style:italic;opacity:.8}
 </head>
 <body>
 
+<a href="#top" class="skip-link">Skip to content</a>
+
 <header>
   <div class="wrap topbar">
     <a href="#top" class="wordmark">Jianda Monique<em>.</em></a>
@@ -163,13 +171,14 @@ footer .footer-quote{font-size:12px;font-style:italic;opacity:.8}
       <a href="#offer">Services</a>
       <a href="#work">Work</a>
       <a href="#elsewhere">Multimedia</a>
+      <a href="#contact">Contact</a>
     </nav>
     <a href="#hire" class="hire-pill">Work with me</a>
   </div>
   <div class="rainbow" aria-hidden="true"><span class="r1"></span><span class="r2"></span><span class="r3"></span><span class="r4"></span><span class="r5"></span><span class="r6"></span></div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
   <section class="wrap hero">
     <div>
@@ -271,14 +280,18 @@ footer .footer-quote{font-size:12px;font-style:italic;opacity:.8}
           <div class="work-thumb" style="background:var(--cta)">Boost Board</div>
           <div class="body"><h3>Boost Board</h3><p>Gives visibility to fundraising campaigns that haven't gotten much traction yet — built and run by volunteers.</p></div>
         </a>
+        <a class="work-card" href="https://jiandamonique.com/" target="_blank" rel="noopener">
+          <div class="work-thumb" style="background:var(--orchid)">Artist Website</div>
+          <div class="body"><h3>Artist Website</h3><p>A central hub for the art, music, and writing side of the work — jiandamonique.com.</p></div>
+        </a>
         <a class="work-card" href="https://jiandamonique.github.io/google-kaggle-mutual-aid-artist/" target="_blank" rel="noopener">
           <div class="work-thumb" style="background:var(--green)">Mutual Aid Directory</div>
           <div class="body"><h3>Artist Mutual Aid Directory</h3><p>An open-source, searchable directory of mutual aid resources for BIPOC and LGBTQ+ artists. A wireframe built for a larger project proposal.</p></div>
         </a>
-        <div class="work-card" style="cursor:default">
+        <a class="work-card" href="https://curateindie.com/spotify-exporter.html" target="_blank" rel="noopener">
           <div class="work-thumb" style="background:var(--orange)">Spotify Exporter</div>
-          <div class="body"><h3>Spotify Discography Exporter</h3><p>A free, MIT-licensed tool for independent artists — pulls a full Spotify catalog into one spreadsheet via Spotify's own Developer API. In production here: <a href="https://curateindie.com/spotify-exporter.html" target="_blank" rel="noopener" style="color:var(--cta);text-decoration:underline">curateindie.com/spotify-exporter.html</a></p></div>
-        </div>
+          <div class="body"><h3>Spotify Discography Exporter</h3><p>A free, MIT-licensed tool for independent artists — pulls a full Spotify catalog into one spreadsheet via Spotify's own Developer API. In production at curateindie.com.</p></div>
+        </a>
         <a class="work-card" href="https://github.com/jiandamonique" target="_blank" rel="noopener">
           <div class="work-thumb" style="background:var(--blue)">GitHub</div>
           <div class="body"><h3>GitHub</h3><p>Stack City: every project above, and more, lives here.</p></div>
@@ -417,11 +430,29 @@ footer .footer-quote{font-size:12px;font-style:italic;opacity:.8}
       </div>
       <div class="contact-box" data-form-slot="contact">
         <h3 style="font-size:19px">Let's discuss and collab!</h3>
-        <textarea id="inquiry" placeholder="I'm looking for help with…"></textarea>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <button class="btn solid" id="email-inquiry" type="button">Email me</button>
-        </div>
-        <p class="status" id="copy-status" aria-live="polite"></p>
+        <form id="contact-form">
+          <!-- Fill in the three values below once you have your Google Form set up:
+               1. GOOGLE_FORM_ACTION_URL  -> the form's formResponse URL
+               2. ENTRY_ID_EMAIL          -> the entry.NNNNNN ID for the email field
+               3. ENTRY_ID_MESSAGE        -> the entry.NNNNNN ID for the message field
+               See the submit handler below in <script> for where these plug in. -->
+
+          <label for="contact-email" style="font-size:13px;color:var(--muted);display:block;margin-top:14px">Your email</label>
+          <input type="email" id="contact-email" required placeholder="you@example.com"
+                 style="width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);color:var(--ink);font:inherit;margin:6px 0 0">
+
+          <label for="inquiry" style="font-size:13px;color:var(--muted);display:block;margin-top:14px">Message</label>
+          <textarea id="inquiry" required placeholder="I'm looking for help with…"></textarea>
+
+          <!-- honeypot field: bots tend to fill in every input they see, humans never see this one -->
+          <input type="text" id="contact-hp" name="company" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
+
+          <button class="btn solid" id="send-inquiry" type="submit">Send message</button>
+        </form>
+        <p class="status" id="copy-status" aria-live="polite" role="status"></p>
+        <p class="muted" style="font-size:13px;margin-top:18px">
+          Prefer to email directly? <button class="btn ghost" id="copy-email" type="button" style="padding:6px 14px;font-size:13px">Copy my email address</button>
+        </p>
       </div>
     </div>
   </section>
@@ -464,14 +495,71 @@ tabs.forEach((tab,i)=>{
 const emailParts = ['hello', 'curateindie.com'];
 function getEmail(){ return emailParts.join('@'); }
 
-document.getElementById('email-inquiry').addEventListener('click', ()=>{
-  const field = document.getElementById('inquiry');
+// ---- Google Forms connection ----
+// Fill in these three values once your Google Form is set up (see the HTML comment
+// above the <form> for how to find them). Leave them as-is and the form will tell
+// visitors it isn't connected yet, instead of failing silently.
+const GOOGLE_FORM_ACTION_URL = 'GOOGLE_FORM_ACTION_URL';
+const ENTRY_ID_EMAIL = 'ENTRY_ID_EMAIL';
+const ENTRY_ID_MESSAGE = 'ENTRY_ID_MESSAGE';
+
+document.getElementById('contact-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
   const status = document.getElementById('copy-status');
-  const text = field.value.trim();
-  const subject = encodeURIComponent("Let's work together");
-  const body = encodeURIComponent(text || "I'm looking for help with…");
-  window.location.href = `mailto:${getEmail()}?subject=${subject}&body=${body}`;
-  status.textContent = 'Opening your email app…';
+  const submitBtn = document.getElementById('send-inquiry');
+
+  if(GOOGLE_FORM_ACTION_URL === 'GOOGLE_FORM_ACTION_URL'){
+    status.textContent = 'Form isn\u2019t connected yet \u2014 add the Google Form details in the HTML to enable this.';
+    return;
+  }
+
+  // Honeypot: if this hidden field got filled in, silently drop the submission.
+  if(document.getElementById('contact-hp').value){
+    status.textContent = 'Thanks \u2014 your message is on its way. I\u2019ll get back to you soon.';
+    e.target.reset();
+    return;
+  }
+
+  const emailVal = document.getElementById('contact-email').value;
+  const messageVal = document.getElementById('inquiry').value;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending\u2026';
+  status.textContent = '';
+
+  const body = new URLSearchParams();
+  body.append(ENTRY_ID_EMAIL, emailVal);
+  body.append(ENTRY_ID_MESSAGE, messageVal);
+
+  try{
+    // Google Forms doesn't allow reading the response cross-origin, so this fires
+    // in 'no-cors' mode and we optimistically confirm once the request completes
+    // without throwing. It can't distinguish a Google-side rejection from success,
+    // but a network/CORS-level failure will still land in the catch block below.
+    await fetch(GOOGLE_FORM_ACTION_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    });
+    status.textContent = 'Thanks \u2014 your message is on its way. I\u2019ll get back to you soon.';
+    e.target.reset();
+  }catch(err){
+    status.textContent = 'Something went wrong sending that. Try again, or use the copy-email option below.';
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send message';
+  }
+});
+
+document.getElementById('copy-email').addEventListener('click', async ()=>{
+  const status = document.getElementById('copy-status');
+  try{
+    await navigator.clipboard.writeText(getEmail());
+    status.textContent = `Copied: ${getEmail()}`;
+  }catch(e){
+    status.textContent = `My email is: ${getEmail()}`;
+  }
 });
 </script>
 </body>
