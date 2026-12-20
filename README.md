@@ -8,6 +8,16 @@ Blending art, spirit, and tech. Building mutual aid, utility, and whims-full pro
 
 **Transformative Coder · Full Stack Developer in Training · Jr. Data Scientist · Author · Artist**
 
+<details>
+  <summary>GitHub Stats ⚡</summary>
+
+  <a href="#">![GitHub stats](https://github-readme-stats.vercel.app/api?username=jiandamonique&theme=blueberry&count_private=true&hide_border=true&line_height=20)</a>
+  <a href="#">![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=jiandamonique&layout=compact&theme=blueberry&count_private=true&hide_border=true)</a>
+</details>
+
+<!-- Stats powered by github-readme-stats (github.com/anuraghazra/github-readme-stats) by Anurag Hazra -->
+<!-- Layoutfrom @tandpfun -->
+
 Welcome to the repository for my personal portfolio. This site serves as a digital home for my work at the intersection of data science, community care, and creative expression. 
 
 🌐 **Live Site:** [jiandamonique.github.io](https://jiandamonique.github.io) 
